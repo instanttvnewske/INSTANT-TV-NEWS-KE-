@@ -83,7 +83,7 @@ let stories=[
 {cat:"entertainment",photo:"logo.jpg",title:"Entertainment News Coming",story:"Music, culture and trending stories on INSTANT TV NEWS 🌐 KE."}
 ];
 let saved=[];try{saved=JSON.parse(localStorage.getItem("instant_news")||"[]")}catch(e){}
-saved.forEach(function(n){stories.unshift({cat:n.cat||"latest",photo:n.photo,title:n.title,story:n.story,video:n.video})}});
+saved.forEach(function(n){stories.unshift({cat:n.cat||"latest",photo:n.photo,title:n.title,story:n.story,video:n.video})});
 function show(list){document.getElementById("newsGrid").innerHTML=list.map(function(n){var m=(n.video||"").match(/(?:v=|youtu.be\/|shorts\/|embed\/)([\w-]{6,})/);return '<article class="card"><img src="'+n.photo+'" onerror="this.src=\'logo.jpg\'">'+(m?'<iframe width="100%" height="315" src="https://www.youtube.com/embed/'+m[1]+'" frameborder="0" allowfullscreen style="border-radius:12px"></iframe>':'')+'<div><span class="cat">'+n.cat+'</span><h3>'+n.title+'</h3><p>'+n.story+'</p><p><b>By Erick Anyim</b></p></div></article>'}).join("")||"<p>No news yet in this category.</p>"}
 function filterNews(cat,btn){document.querySelectorAll(".cats button").forEach(function(b){b.classList.remove("active")});btn.classList.add("active");show(cat=="all"||cat=="latest"?stories:stories.filter(function(n){return n.cat==cat}))}
 function sendTip(){let t="Hello INSTANT TV NEWS 🌐 KE, I am "+document.getElementById("sname").value+". "+document.getElementById("stype").value+": "+document.getElementById("smsg").value;window.open("https://wa.me/254798130254?text="+encodeURIComponent(t))}
