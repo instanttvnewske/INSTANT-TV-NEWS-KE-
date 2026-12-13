@@ -5,10 +5,10 @@
 </head><body>
 <h2>🔐 INSTANT TV NEWS - ADMIN</h2>
 <div id="login">
-<p>Enter Password to Add News</p>
+<p>🔐 Admin Only - Authorized Access</p>
 <input type="password" id="pass" placeholder="Password">
 <button onclick="checkPass()">Login</button>
-<p>Password is: <b>erick123</b> - you can change it later</p>
+
 </div>
 
 <div id="panel" style="display:none">
@@ -25,7 +25,7 @@
 
 <script>
 function checkPass(){
-  if(document.getElementById('pass').value=='erick123'){
+  if(document.getElementById('pass').value=='instantkenya254'){
     document.getElementById('login').style.display='none';
     document.getElementById('panel').style.display='block';
     showList();
