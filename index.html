@@ -56,7 +56,7 @@ footer{background:#0a1a3a;color:#fff;text-align:center;padding:20px}
 <!-- 1. NEWS -->
 <div class="section" id="news">
 <h2>📰 Latest News - INSTANT TV NEWS 🌐 KE</h2>
-<div class="news-grid">
+<div class="news-grid" id="newsGrid">
 <div class="card"><img src="logo.jpg"><div><h3>Siaya County: Latest Updates From Ukwala</h3><p>Stay tuned for fresh stories from Siaya, Ukwala and across Kenya. Send your news tip on WhatsApp 0798130254...</p><p><b>Read More →</b></p></div></div>
 <div class="card"><img src="erick.jpg"><div><h3>Sports & Athletics: Kenya Shines Again</h3><p>Football matches, athletics and local talent - we cover it live...</p><p><b>Read More →</b></p></div></div>
 <div class="card"><img src="logo.jpg"><div><h3>Entertainment: What's Trending In Kenya</h3><p>Music, culture, events and celebrity news from across the country...</p><p><b>Read More →</b></p></div></div>
@@ -141,5 +141,11 @@ footer{background:#0a1a3a;color:#fff;text-align:center;padding:20px}
 <p>TBATECH SOLUTIONS 🖥️🌐 | Siaya (Ukwala) & Bungoma, Kenya</p>
 <p>The Truth Is Our Priority, We Give Justice To Your Curiosity</p>
 </footer>
-</body>
+<script>
+let saved = JSON.parse(localStorage.getItem('instant_news')||'[]');
+let grid = document.getElementById('newsGrid');
+saved.forEach(n=>{
+  grid.innerHTML = `<div class="card"><img src="${n.photo}"><div><h3>${n.title}</h3><p>${n.story}</p><p><b>By Erick Anyim - ${n.date}</b></p></div></div>` + grid.innerHTML;
+});
+    </script></body>
 </html>
