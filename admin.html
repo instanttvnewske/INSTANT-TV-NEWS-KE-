@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - INSTANT TV NEWS KE</title>
+<style>body{font-family:Arial;padding:20px;background:#f4f4f4;max-width:600px;margin:auto}input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}button{background:#0a1a3a;color:#fff;padding:14px;width:100%;border:none;border-radius:8px;font-weight:bold;cursor:pointer}.card{background:#fff;padding:15px;margin:10px 0;border-radius:10px}.card img{width:100%;border-radius:8px}</style>
+</head><body>
+<h2>🔐 INSTANT TV NEWS - ADMIN</h2>
+<div id="login">
+<p>Enter Password to Add News</p>
+<input type="password" id="pass" placeholder="Password">
+<button onclick="checkPass()">Login</button>
+<p>Password is: <b>erick123</b> - you can change it later</p>
+</div>
+
+<div id="panel" style="display:none">
+<h3>Add New News</h3>
+<input type="text" id="title" placeholder="Headline - e.g. Siaya: Big Event in Ukwala">
+<textarea id="story" rows="4" placeholder="Write your story here..."></textarea>
+<input type="text" id="photo" placeholder="Photo name - e.g. news1.jpg (upload photo first to GitHub)">
+<button onclick="publish()">Publish News ✅</button>
+<button onclick="clearAll()" style="background:red;margin-top:10px">Delete All Admin News</button>
+<p><a href="index.html">View Website →</a></p>
+<h3>Your Admin News:</h3>
+<div id="list"></div>
+</div>
+
+<script>
+function checkPass(){
+  if(document.getElementById('pass').value=='erick123'){
+    document.getElementById('login').style.display='none';
+    document.getElementById('panel').style.display='block';
+    showList();
+  } else { alert('Wrong password!'); }
+}
+function getNews(){ return JSON.parse(localStorage.getItem('instant_news')||'[]'); }
+function publish(){
+  let t=document.getElementById('title').value;
+  let s=document.getElementById('story').value;
+  let p=document.getElementById('photo').value || 'logo.jpg';
+  if(!t||!s){ alert('Please write headline and story'); return; }
+  let news=getNews();
+  news.unshift({title:t, story:s, photo:p, date:new Date().toLocaleDateString()});
+  localStorage.setItem('instant_news', JSON.stringify(news));
+  alert('Published! Now go to website to see it.');
+  document.getElementById('title').value=''; document.getElementById('story').value='';
+  showList();
+}
+function showList(){
+  let list=document.getElementById('list');
+  list.innerHTML='';
+  getNews().forEach(n=>{
+    list.innerHTML+=`<div class="card"><img src="${n.photo}"><h4>${n.title}</h4><p>${n.story}</p><small>${n.date}</small></div>`;
+  });
+}
+function clearAll(){ if(confirm('Delete all?')){ localStorage.removeItem('instant_news'); showList(); } }
+</script>
+</body></html>
