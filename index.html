@@ -162,6 +162,10 @@ async function countInstall(){
 }
 window.addEventListener('appinstalled',countInstall);
 if(window.matchMedia('(display-mode: standalone)').matches) countInstall();
-loadStats();
+if(window.matchMedia('(display-mode: standalone)').matches){
+ document.querySelectorAll('button,a').forEach(el=>{
+  if(el.textContent.includes('Install App')) el.style.display='none';
+ });
+  }loadStats();
 </script>
 </html>
