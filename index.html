@@ -51,6 +51,7 @@ if ('serviceWorker' in navigator) {
 <button onclick="filterNews('farming',this)">🌾 Farming</button>
 </nav>
 <section class="section" id="home"><h2>🔥 Top Story</h2>
+<div id="liveClock" style="background:#0a2a12;color:#ffd700;text-align:center;padding:8px;font-weight:bold;font-size:14px;">🇰🇪 Loading time...</div>
 <div class="featured"><img src="mombasa.jpg" onerror="this.src='logo.jpg'"><div><span class="badge">HEALTH</span><h3>Mombasa Targets Low-Cost Healthcare</h3><p>Partnership with UK specialists to reduce costly overseas trips.</p><p><b>By Erick Anyim</b></p></div></div></section>
 <section class="section"><h2>📰 Latest News</h2><div class="grid" id="newsGrid"></div></section>
 <section class="section" id="videos"><h2>🎥 INSTANT TV NEWS 🌐 KE Videos</h2>
@@ -109,19 +110,20 @@ if ('serviceWorker' in navigator) {
 <nav class="bottom"><a href="#home">🏠<br>Home</a><a href="#videos">🎥<br>Videos</a><a href="#services">🛎️<br>Services</a><a href="#suggest">💡<br>Suggest</a><a href="#portfolio">👤<br>Portfolio</a><a href="https://wa.me/254140208823">💬<br>WhatsApp</a></nav>
 <script>
 let stories=[
-{cat:"health",photo:"mombasa.jpg",title:"Mombasa Targets Low-Cost Healthcare",story:"Partnership with UK specialists - Governor Abdulswamad Nassir."},
-{cat:"politics",photo:"sifuna.jpg",title:"Sifuna Rally In Eldoret",story:"Linda Mwananchi Movement rally Sunday December 20."},
-{cat:"sports",photo:"sports.jpg",title:"Makerere East African University Games",story:"14-20 Dec 2026, 3000 participants, 38 universities."},
-{cat:"education",photo:"kjsea.jpg",title:"KJSEA TIMELINES UPDATES",story:"Revision, placement, admission letters and Grade 10 reporting dates."},
-{cat:"helb",photo:"helb.jpg",title:"SEMESTER II UPKEEP UPDATES",story:"Disbursed through HELB - Geoffrey Monari, HELB CEO."},
+{cat:"health",photo:"mombasa.jpg",title:"Mombasa Targets Low-Cost Healthcare",story:"Partnership with UK specialists - Governor Abdulswamad Nassir.<p>🕒 <span class="news-time" data-time="2026-12-14T21:30:00+03:00"></span></p>"},
+{cat:"politics",photo:"sifuna.jpg",title:"Sifuna Rally In Eldoret",story:"Linda Mwananchi Movement rally Sunday December 20.<p>🕒 <span class="news-time" data-time="2026-12-14T21:30:00+03:00"></span></p>"},
+{cat:"sports",photo:"sports.jpg",title:"Makerere East African University Games",story:"14-20 Dec 2026, 3000 participants, 38 universities.<p>🕒 <span class="news-time" data-time="2026-12-14T21:30:00+03:00"></span></p>"},
+{cat:"education",photo:"kjsea.jpg",title:"KJSEA TIMELINES UPDATES",story:"Revision, placement, admission letters and Grade 10 reporting dates.<p>🕒 <span class="news-time" data-time="2026-12-14T21:30:00+03:00"></span></p>"},
+{cat:"helb",photo:"helb.jpg",title:"SEMESTER II UPKEEP UPDATES",story:"Disbursed through HELB - Geoffrey Monari, HELB CEO.<p>🕒 <span class="news-time" data-time="2026-12-14T21:30:00+03:00"></span></p>"},
 {cat:"jobs",photo:"nyota.jpg",title:"NYOTA BUSINESS SUPPORT Phase 2",story:"Why you are not qualifying for 50k."},
-{cat:"helb",photo:"tefa.jpg",title:"TEFA LOANS Debunking Rumours",story:"15 percent max, 4 percent interest, 24 months grace."},
-{cat:"marketing",photo:"logo.jpg",title:"Advertise With INSTANT TV NEWS 🌐 KE",story:"Marketing for business, schools and events. WhatsApp 0140208823."},
+{cat:"helb",photo:"tefa.jpg",title:"TEFA LOANS Debunking Rumours",story:"15 percent max, 4 percent interest, 24 months grace.<p>🕒 <span class="news-time" data-time="2026-12-14T21:30:00+03:00"></span></p>"},
+{cat:"marketing",photo:"logo.jpg",title:"Advertise With INSTANT TV NEWS 🌐 KE",story:"Marketing for business, schools and events. WhatsApp 0140208823.<p>🕒 <span class="news-time" data-time="2026-13-14T21:30:00+03:00"></span></p>"},
 {cat:"entertainment",photo:"logo.jpg",title:"Entertainment News Coming",story:"Music, culture and trending stories on INSTANT TV NEWS 🌐 KE."}
 ];
 let saved=[];try{saved=JSON.parse(localStorage.getItem("instant_news")||"[]")}catch(e){}
-saved.forEach(function(n){stories.unshift({cat:n.cat||"latest",photo:n.photo,title:n.title,story:n.story,video:n.video})});
-function show(list){document.getElementById("newsGrid").innerHTML=list.map(function(n){var m=(n.video||"").match(/(?:v=|youtu.be\/|shorts\/|embed\/)([\w-]{6,})/);return '<article class="card"><img src="'+n.photo+'" onerror="this.src=\'logo.jpg\'">'+(m?'<iframe width="100%" height="315" src="https://www.youtube.com/embed/'+m[1]+'" frameborder="0" allowfullscreen style="border-radius:12px"></iframe>':'')+'<div><span class="cat">'+n.cat+'</span><h3>'+n.title+'</h3><p>'+n.story+'</p><p><b>By Erick Anyim</b></p></div></article>'}).join("")||"<p>No news yet in this category.</p>"}
+saved.forEach(function(n){stories.unshift({cat:n.cat||"latest",photo:n.photo,title:n.title,story:n.story,video:n.video,time:n.time})});
+function fmtTime(t){if(!t)return "INSTANT TV NEWS KE";let d=new Date(t),m=Math.floor((Date.now()-d)/60000);let a=m<60?m+" min ago":m<1440?Math.floor(m/60)+" hours ago":Math.floor(m/1440)+" days ago";return d.toLocaleString("en-KE",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"})+" • "+a;}
+function show(list){document.getElementById("newsGrid").innerHTML=list.map(function(n){var m=(n.video||"").match(/(?:v=|youtu.be\/|shorts\/|embed\/)([\w-]{6,})/);return '<article class="card"><img src="'+n.photo+'" onerror="this.src=\'logo.jpg\'">'+(m?'<iframe width="100%" height="315" src="https://www.youtube.com/embed/'+m[1]+'" frameborder="0" allowfullscreen style="border-radius:12px"></iframe>':'')+'<div><span class="cat">'+n.cat+'</span><h3>'+n.title+'</h3><p>🕒 '+fmtTime(n.time)+'</p><p>'+n.story+'</p><p><b>By Erick Anyim</b></p></div></article>'}).join("")||"<p>No news yet in this category.</p>"}
 function filterNews(cat,btn){document.querySelectorAll(".cats button").forEach(function(b){b.classList.remove("active")});btn.classList.add("active");show(cat=="all"||cat=="latest"?stories:stories.filter(function(n){return n.cat==cat}))}
 function sendTip(){let n=document.getElementById('sname').value;let ty=document.getElementById('stype').value;let m=document.getElementById('smsg').value;if(!n||!m){alert('Please write your name and message');return;}document.getElementById('tipForm').style.display='none';document.getElementById('tipSuccess').style.display='block';let t='Hello INSTANT TV NEWS KE, I am '+n+'. Type: '+ty+'. Message: '+m;window.open('https://wa.me/254140208823?text='+encodeURIComponent(t),'_blank');}
 show(stories);
@@ -173,5 +175,19 @@ if(window.matchMedia('(display-mode: standalone)').matches){
   if(el.textContent.includes('Install App')) el.style.display='none';
  });
   }loadStats();
+</script>
+<script>
+function updateClock(){
+ let now=new Date();
+ let t=now.toLocaleString('en-KE',{timeZone:'Africa/Nairobi',weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true});
+ document.getElementById('liveClock').textContent='🇰🇪 LIVE • '+t+' EAT';
+}
+setInterval(updateClock,1000);updateClock();
+
+document.querySelectorAll('.news-time').forEach(el=>{
+ let d=new Date(el.dataset.time), mins=Math.floor((Date.now()-d)/60000);
+ let ago=mins<60?mins+' min ago':mins<1440?Math.floor(mins/60)+' hours ago':Math.floor(mins/1440)+' days ago';
+ el.textContent=d.toLocaleString('en-KE',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})+' • '+ago;
+});
 </script>
 </html>
