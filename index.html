@@ -60,28 +60,38 @@ if ('serviceWorker' in navigator) {
 <div class="service"><h3>🎬 INSTANT TV Shorts</h3>
 <iframe width="100%" height="560" src="https://www.youtube.com/embed/YAmef4pTP1Q" title="INSTANT TV NEWS 🌐 KE Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius:12px"></iframe>
 <p><b>INSTANT TV NEWS 🌐 KE - @instanttvNewsKE-2</b></p></div><div class="service"><h3>📱 Facebook / TikTok Reels</h3><p>Send me your video link, I will embed it here.</p>
-<a class="btn" href="https://wa.me/254798130254">Send Video Tip</a></div></section><section class="section" id="services"><h2>🛎️ Our Services</h2>
+<a class="btn" href="https://wa.me/254140208823">Send Video Tip</a></div></section><section class="section" id="services"><h2>🛎️ Our Services</h2>
 <div class="service"><h3>📰 News Coverage</h3><p>Breaking, county, education, health, politics, sports, entertainment.</p></div>
 <div class="service"><h3>📢 Marketing & Advertising</h3><p>Promote business, school, church, event or product on INSTANT TV NEWS 🌐 KE.</p></div>
 <div class="service"><h3>🎥 Event Coverage</h3><p>Weddings, funerals, fundraisers, rallies, school events.</p></div>
 <div class="service"><h3>🎬 Entertainment</h3><p>Music, celebrity, culture and trending stories.</p></div></section>
 <section class="section" id="portfolio"><h2>👤 My Portfolio - Erick Anyim</h2>
 <div class="service"><h3>Founder & Reporter</h3><p><b>INSTANT TV NEWS 🌐 KE</b><br>Siaya / Bungoma, covering Kenya.</p><p>Education, Health, Youth, County, Politics, Sports, Entertainment, Marketing.</p><p><b>WhatsApp:</b> 0798130254</p></div></section>
-<section class="section" id="suggest"><h2>💡 Suggestion & News Tip</h2>
+<section class="section" id="suggest">
+<h2>💡 Suggestion & News Tip</h2>
+<div style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.08);max-width:640px;margin:12px auto;">
+<p style="margin:0 0 16px;color:#333;">Send us a news tip, suggestion, advert or event booking. Your identity will be protected.</p>
 <div id="tipForm">
-<input id="sname" placeholder="Your name">
-<select id="stype"><option>Suggestion</option><option>News Tip</option><option>Advertise With Us</option><option>Event Coverage</option><option>Education / HELB Inquiry</option></select>
-<textarea id="smsg" rows="4" placeholder="Write your message"></textarea>
-<button onclick="sendTip()">Send via WhatsApp 💬</button>
+<label style="font-weight:bold;display:block;margin:12px 0 6px;">Your name</label>
+<input id="sname" placeholder="e.g. Erick Anyim" style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #ccc;border-radius:10px;font-size:16px;">
+<label style="font-weight:bold;display:block;margin:16px 0 6px;">Type of message</label>
+<select id="stype" style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #ccc;border-radius:10px;font-size:16px;background:#fff;">
+<option>Suggestion</option><option>News Tip</option><option>Advertise With Us</option><option>Event Coverage</option><option>Education / HELB Inquiry</option>
+</select>
+<label style="font-weight:bold;display:block;margin:16px 0 6px;">Your message</label>
+<textarea id="smsg" rows="5" placeholder="What happened? Where? When?" style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #ccc;border-radius:10px;font-size:16px;"></textarea>
+<button onclick="sendTip()" style="width:100%;margin-top:18px;background:#25D366;color:#fff;border:none;padding:16px;border-radius:12px;font-size:17px;font-weight:bold;">Send via WhatsApp 💬</button>
+<p style="font-size:13px;color:#666;text-align:center;margin:12px 0 0;">Do not send passwords, PINs or ID photos.</p>
 </div>
-<div id="tipSuccess" style="display:none;background:#0a2a12;color:#fff;padding:20px;margin-top:16px;border:2px solid #c9a227;border-radius:10px;">
+<div id="tipSuccess" style="display:none;background:#0a2a12;color:#fff;padding:20px;border:2px solid #c9a227;border-radius:12px;">
 <h3>✅ Thank you! Your message has been received.</h3>
 <p>INSTANT TV NEWS 🌐 KE has received your message. Our team will review it and get back to you as soon as possible, even if we are currently offline or in the field.</p>
 <p><b>The Truth Is Our Priority 🇰🇪</b></p>
 </div>
+</div>
 </section>
 <section class="about" id="about"><img src="erick.jpg"><h2>Erick Anyim</h2><p>Founder & Reporter<br>INSTANT TV NEWS 🌐 KE<br>Siaya | Bungoma | Kenya</p>
-<a class="btn" href="https://wa.me/254140 208823">💬 WhatsApp: 0798130254/0140 208823</a></section>
+<a class="btn" href="https://wa.me/254140208823">💬 WhatsApp: 0798130254/0140 208823</a></section>
 <nav class="bottom"><a href="#home">🏠<br>Home</a><a href="#videos">🎥<br>Videos</a><a href="#services">🛎️<br>Services</a><a href="#suggest">💡<br>Suggest</a><a href="#portfolio">👤<br>Portfolio</a><a href="https://wa.me/254798130254">💬<br>WhatsApp</a></nav>
 <script>
 let stories=[
