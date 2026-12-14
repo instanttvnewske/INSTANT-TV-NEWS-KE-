@@ -102,11 +102,11 @@ window.addEventListener('beforeinstallprompt', e => {
   document.getElementById('installBtn').style.display = 'block';
 });
 document.getElementById('installBtn').onclick = async () => {
-  if (!deferredPrompt) return;
+  if (!deferredPrompt) { alert('Tap Chrome menu ⋮ then Install app / Add to Home screen'); return; }
   deferredPrompt.prompt();
   await deferredPrompt.userChoice;
   deferredPrompt = null;
-  document.getElementById('installBtn').style.display = 'none';
+  document.getElementById('installBtn').style.display = 'block';
 };
 </script>
 </html>
