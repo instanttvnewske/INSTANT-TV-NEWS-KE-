@@ -1,7 +1,7 @@
 {
   "name": "INSTANT TV NEWS 🌐 KE",
   "short_name": "INSTANT TV 🌐",
-  "start_url": "./app.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0a1a3a",
