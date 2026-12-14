@@ -93,4 +93,19 @@ function show(list){document.getElementById("newsGrid").innerHTML=list.map(funct
 function filterNews(cat,btn){document.querySelectorAll(".cats button").forEach(function(b){b.classList.remove("active")});btn.classList.add("active");show(cat=="all"||cat=="latest"?stories:stories.filter(function(n){return n.cat==cat}))}
 function sendTip(){let t="Hello INSTANT TV NEWS 🌐 KE, I am "+document.getElementById("sname").value+". "+document.getElementById("stype").value+": "+document.getElementById("smsg").value;window.open("https://wa.me/254798130254?text="+encodeURIComponent(t))}
 show(stories);
-</script></body></html>
+</script></body><button id="installBtn" style="display:none;position:fixed;right:15px;bottom:85px;z-index:999;background:#ffd700;color:#0a1a3a;border:none;padding:13px 16px;border-radius:30px;font-weight:bold;box-shadow:0 4px 14px #0006">📲 Install App</button>
+<script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBtn').style.display = 'block';
+});
+document.getElementById('installBtn').onclick = async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('installBtn').style.display = 'none';
+};
+</script></html>
