@@ -147,7 +147,13 @@ async function hit(k){let r=await fetch(API+'hit/'+k);let d=await r.json();retur
 async function get(k){try{let r=await fetch(API+'get/'+k);let d=await r.json();return d.value||0;}catch(e){return 0;}}
 async function loadStats(){
  try{
-  let views=await hit('instanttvnewske-views-2026');
+  let views;
+if(localStorage.getItem('itn_viewer_counted')){
+ views=await get('instanttvnewske-views-2026');
+}else{
+ localStorage.setItem('itn_viewer_counted','1');
+ views=await hit('instanttvnewske-views-2026');
+}
   let installs=await get('instanttvnewske-installs-2026');
   document.getElementById('viewCount').textContent=views.toLocaleString();
   document.getElementById('installCount').textContent=installs.toLocaleString();
