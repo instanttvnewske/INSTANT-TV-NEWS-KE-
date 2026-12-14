@@ -142,20 +142,26 @@ document.getElementById('installBtn').onclick = async () => {
 };
 </script>
 <script>
+const API='https://countapi.mileshilliard.com/api/v1/';
+async function hit(k){let r=await fetch(API+'hit/'+k);let d=await r.json();return d.value||0;}
+async function get(k){try{let r=await fetch(API+'get/'+k);let d=await r.json();return d.value||0;}catch(e){return 0;}}
 async function loadStats(){
  try{
-  let v=await (await fetch('https://api.counterapi.dev/v1/instanttvnewske-ke/views/up')).json();
-  let i=await (await fetch('https://api.counterapi.dev/v1/instanttvnewske-ke/installs/')).json();
-  let views=v.count||0, installs=i.count||0;
+  let views=await hit('instanttvnewske-views-2026');
+  let installs=await get('instanttvnewske-installs-2026');
   document.getElementById('viewCount').textContent=views.toLocaleString();
   document.getElementById('installCount').textContent=installs.toLocaleString();
   document.getElementById('viewBar').style.width=Math.min(views/10000*100,100)+'%';
   document.getElementById('installBar').style.width=Math.min(installs/1000*100,100)+'%';
  }catch(e){}
 }
-window.addEventListener('appinstalled',()=>{
- fetch('https://api.counterapi.dev/v1/instanttvnewske-ke/installs/up').then(loadStats);
-});
+async function countInstall(){
+ if(localStorage.getItem('itn_install_counted'))return;
+ localStorage.setItem('itn_install_counted','1');
+ await hit('instanttvnewske-installs-2026'); loadStats();
+}
+window.addEventListener('appinstalled',countInstall);
+if(window.matchMedia('(display-mode: standalone)').matches) countInstall();
 loadStats();
 </script>
 </html>
