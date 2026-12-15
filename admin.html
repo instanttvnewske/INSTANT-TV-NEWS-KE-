@@ -18,6 +18,7 @@
 <select id="cat"><option value="latest">Latest</option><option value="education">Education</option><option value="helb">HELB/TEFA</option><option value="jobs">Jobs/NYOTA</option><option value="politics">Politics</option><option value="sports">Sports</option><option value="county">County</option><option value="health">Health</option><option value="entertainment">Entertainment</option><option value="marketing">Marketing</option><option value="farming">Farming</option></select>
 <button onclick="publish()">Publish / Save ✅</button>
 <button onclick="cancelEdit()" style="background:#666">Cancel Edit</button>
+<button onclick="importOld()" style="background:green">Import Old Phone News to Supabase</button>
 <p><a href="index.html">View Website →</a></p>
 <h3>Your News - Tap Edit to change:</h3><div id="list"></div>
 </div>
@@ -46,5 +47,6 @@ async function publish(){
 }
 function editItem(i){const n=items[i];editId=n.id;title.value=n.title;story.value=n.body;photo.value=n.photo||"";video.value=n.video||"";cat.value=n.cat;formTitle.textContent="Edit News";scrollTo(0,0)}
 async function delItem(i){if(!confirm("Delete this story?"))return;const {error}=await sb.from("stories").delete().eq("id",items[i].id);if(error)alert(error.message);else loadList()}
+async function importOld(){let old=[];try{old=JSON.parse(localStorage.getItem("instant_news")||"[]")}catch(e){} if(!old.length){alert("No old news found on this phone/browser");return} if(!confirm("Import "+old.length+" old stories?"))return; const have=items.map(x=>x.title.toLowerCase()); const rows=old.filter(n=>n.title&&!have.includes(n.title.toLowerCase())).map(n=>({title:n.title,body:n.story||n.body||"",photo:n.photo||"logo.jpg",video:n.video||"",cat:n.cat||"latest",created_at:n.time||new Date().toISOString()})); if(!rows.length){alert("All old stories already imported");return} const {error}=await sb.from("stories").insert(rows); if(error){alert(error.message);return} alert("Imported "+rows.length+" stories ✅"); loadList();}
 function cancelEdit(){editId=null;title.value=story.value=photo.value=video.value="";formTitle.textContent="Add New News"}
 </script></body></html>
