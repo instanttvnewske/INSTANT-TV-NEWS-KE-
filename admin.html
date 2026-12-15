@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin - INSTANT TV NEWS 🌐 KE</title>
-<style>body{font-family:Arial;padding:20px;background:#f4f4f4;max-width:650px;margin:auto}input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}button{background:#0a1a3a;color:#fff;padding:13px;width:100%;border:none;border-radius:8px;font-weight:bold;margin-top:8px}.card{background:#fff;padding:15px;margin:12px 0;border-radius:10px}.card img{width:100%;border-radius:8px}.row{display:flex;gap:8px}.edit{background:#f5a623}.del{background:red}</style>
+<style>body{font-family:Arial;padding:20px;background:#f4f4f4;max-width:650px;margin:auto}input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}button{background:#0a1a3a;color:#fff;padding:13px;width:100%;border:none;border-radius:8px;font-weight:bold;margin-top:8px}.card{background:#fff;padding:15px;margin:12px 0;border-radius:10px}.card img{width:100%;border-radius:8px}.row{display:flex;gap:8px}.edit{background:#f5a623}.del{background:red}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head><body>
 <h2>🔐 INSTANT TV NEWS 🌐 KE - ADMIN</h2>
 <div id="login"><p>Admin Only - Authorized Access</p>
+<input type="email" id="email" placeholder="Admin Email">
 <input type="password" id="pass" placeholder="Password">
 <button onclick="checkPass()">Login</button></div>
-
 <div id="panel" style="display:none">
 <h3 id="formTitle">Add New News</h3>
 <input id="title" placeholder="Headline">
@@ -21,29 +22,29 @@
 <h3>Your News - Tap Edit to change:</h3><div id="list"></div>
 </div>
 <script>
-let editIndex=-1;
-function checkPass(){
- if(document.getElementById('pass').value=='instantkenya254'){
-  login.style.display='none';panel.style.display='block';showList();
- }else alert('Wrong password!');
+const sb=supabase.createClient("https://utckussyahydpllfrkqk.supabase.co","sb_publishable_WVLhj5TYiIBwgswBy4TKKw_vkSBoNBV");
+let editId=null,items=[];
+async function checkPass(){
+ const {error}=await sb.auth.signInWithPassword({email:email.value.trim(),password:pass.value});
+ if(error){alert("Wrong email or password");return}
+ login.style.display="none";panel.style.display="block";loadList();
 }
-function getNews(){return JSON.parse(localStorage.getItem('instant_news')||'[]')}
-function saveNews(n){localStorage.setItem('instant_news',JSON.stringify(n))}
-function publish(){
- let n=getNews();
- let item={title:title.value,story:story.value,photo:photo.value,video:video.value||'logo.jpg',cat:cat.value,time:new Date().toISOString()};
- if(!item.title||!item.story)return alert('Write headline and story');
- if(editIndex>-1){n[editIndex]=item;alert('News edited ✅')}else{n.unshift(item);alert('Published ✅')}
- saveNews(n);cancelEdit();showList();
+async function loadList(){
+ const {data,error}=await sb.from("stories").select("*").order("created_at",{ascending:false});
+ if(error){alert(error.message);return}
+ items=data;
+ list.innerHTML=items.map((n,i)=>`<div class="card">${n.photo?`<img src="${n.photo}">`:""}<h4>${n.title}</h4><p>${n.cat} - ${new Date(n.created_at).toLocaleString()}</p><div class="row"><button class="edit" onclick="editItem(${i})">Edit</button><button class="del" onclick="delItem(${i})">Delete</button></div></div>`).join("");
 }
-function editNews(i){
- let n=getNews()[i];editIndex=i;
- title.value=n.title;story.value=n.story;photo.value=n.photo;video.value=n.video||'';cat.value=n.cat||'latest';
- formTitle.innerText='✏️ Editing News';window.scrollTo(0,0);
+async function publish(){
+ if(!title.value||!story.value){alert("Fill headline and story");return}
+ const row={title:title.value,body:story.value,photo:photo.value,video:video.value,cat:cat.value};
+ const q=editId?sb.from("stories").update(row).eq("id",editId):sb.from("stories").insert(row);
+ const {error}=await q;
+ if(error){alert(error.message);return}
+ alert(editId?"Updated ✅":"Published ✅ Public now");
+ cancelEdit();loadList();
 }
-function deleteNews(i){if(confirm('Delete this news?')){let n=getNews();n.splice(i,1);saveNews(n);showList()}}
-function cancelEdit(){editIndex=-1;title.value='';story.value='';photo.value='';formTitle.innerText='Add New News'}
-function showList(){
- list.innerHTML=getNews().map((n,i)=>`<div class="card"><img src="${n.photo}"><h4>${n.title}</h4><p>${n.story}</p><small>${n.cat||'latest'} • ${n.date||''}</small><div class="row"><button class="edit" onclick="editNews(${i})">✏️ Edit</button><button class="del" onclick="deleteNews(${i})">🗑️ Delete</button></div></div>`).join('')||'<p>No admin news yet.</p>';
-}
+function editItem(i){const n=items[i];editId=n.id;title.value=n.title;story.value=n.body;photo.value=n.photo||"";video.value=n.video||"";cat.value=n.cat;formTitle.textContent="Edit News";scrollTo(0,0)}
+async function delItem(i){if(!confirm("Delete this story?"))return;const {error}=await sb.from("stories").delete().eq("id",items[i].id);if(error)alert(error.message);else loadList()}
+function cancelEdit(){editId=null;title.value=story.value=photo.value=video.value="";formTitle.textContent="Add New News"}
 </script></body></html>
