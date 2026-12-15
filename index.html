@@ -113,13 +113,13 @@ let stories=[
 {cat:"Politics",title:"'The world should focus on Africa,' Kenya's Ruto tells Trump",story:"President William Ruto has urged the world to turn its attention to Africa, telling US President Donald Trump that the continent is poised to become a major economic force globally. Speaking at the G20 summit in Miami, Florida, where Kenya was represented as an invited member, Ruto said 40% of the world's workforce will come from Africa in the next 20 years, Africa will be the largest single market by 2050 with 2.5 billion people, and the continent has some of the world's largest natural resources.",video:"",time:"2026-12-15T09:30:00+03:00"},
 {cat:"health",photo:"mombasa.jpg",title:"Mombasa Targets Low-Cost Healthcare",story:"Partnership with UK specialists - Governor Abdulswamad Nassir.",time:"2026-12-14T21:30:00+03:00"},
 {cat:"politics",photo:"sifuna.jpg",title:"Sifuna Rally In Eldoret",story:"Linda Mwananchi Movement rally Sunday December 20.",time:"2026-12-14T21:30:00+03:00"}, 
-{cat:"sports",photo:"sports.jpg",title:"Makerere East African University Games",story:"14-20 Dec 2026, 3000 participants, 38 universities.",time:"2026-12-14T21:30:00+03:00"},
-{cat:"education",photo:"kjsea.jpg",title:"KJSEA TIMELINES UPDATES",story:"Revision, placement, admission letters and Grade 10 reporting dates.",time:"2026-12-14T21:30:00+03:00"},
-{cat:"helb",photo:"helb.jpg",title:"SEMESTER II UPKEEP UPDATES",story:"Disbursed through HELB - Geoffrey Monari, HELB CEO.",time:"2026-12-14T21:30:00+03:00"},
-{cat:"jobs",photo:"nyota.jpg",title:"NYOTA BUSINESS SUPPORT Phase 2",story:"Why you are not qualifying for 50k.",time:"2026-12-14T21:30:00+03:00"},
-{cat:"helb",photo:"tefa.jpg",title:"TEFA LOANS Debunking Rumours",story:"15 percent max, 4 percent interest, 24 months graces.",time:"2026-12-14T21:30:00+03:00"},
-{cat:"marketing",photo:"logo.jpg",title:"Advertise With INSTANT TV NEWS 🌐 KE",story:"Marketing for business, schools and events. WhatsApp 0140208823.",time:"2026-12-14T21:30:00+03:00"},
-{cat:"entertainment",photo:"logo.jpg",title:"Entertainment News Coming",story:"Music, culture and trending stories on INSTANT TV NEWS 🌐 KE.",time:"2026-12-14T21:30:00+03:00"}
+{cat:"sports",photo:"sports.jpg",title:"Makerere East African University Games",story:"14-20 Dec 2026, 3000 participants, 38 universities.",time:"2026-12-14T21:05:00+03:00"},
+{cat:"education",photo:"kjsea.jpg",title:"KJSEA TIMELINES UPDATES",story:"Revision, placement, admission letters and Grade 10 reporting dates.",time:"2026-12-14T20:50:00+03:00"},
+{cat:"helb",photo:"helb.jpg",title:"SEMESTER II UPKEEP UPDATES",story:"Disbursed through HELB - Geoffrey Monari, HELB CEO.",time:"2026-12-14T20:35:00+03:00"},
+{cat:"jobs",photo:"nyota.jpg",title:"NYOTA BUSINESS SUPPORT Phase 2",story:"Why you are not qualifying for 50k.",time:"2026-12-14T20:15:00+03:00"},
+{cat:"helb",photo:"tefa.jpg",title:"TEFA LOANS Debunking Rumours",story:"15 percent max, 4 percent interest, 24 months graces.",time:"2026-12-14T19:40:00+03:00"},
+{cat:"marketing",photo:"logo.jpg",title:"Advertise With INSTANT TV NEWS 🌐 KE",story:"Marketing for business, schools and events. WhatsApp 0140208823.",time:"2026-12-14T18:30:00+03:00"},
+{cat:"entertainment",photo:"logo.jpg",title:"Entertainment News Coming",story:"Music, culture and trending stories on INSTANT TV NEWS 🌐 KE.",time:"2026-12-14T17:20:00+03:00"}
 ];
 let saved=[];try{saved=JSON.parse(localStorage.getItem("instant_news")||"[]")}catch(e){}
 saved.forEach(function(n){stories.unshift({cat:n.cat||"latest",photo:n.photo,title:n.title,story:n.story,video:n.video,time:n.time||"2026-12-15T09:48:00+03:00"})});
