@@ -31,7 +31,7 @@ function getNews(){return JSON.parse(localStorage.getItem('instant_news')||'[]')
 function saveNews(n){localStorage.setItem('instant_news',JSON.stringify(n))}
 function publish(){
  let n=getNews();
- let item={title:title.value,story:story.value,photo:photo.value,video:video.value||'logo.jpg',cat:cat.value,date:new Date().toLocaleDateString()};
+ let item={title:title.value,story:story.value,photo:photo.value,video:video.value||'logo.jpg',cat:cat.value,time:new Date().toISOString()};
  if(!item.title||!item.story)return alert('Write headline and story');
  if(editIndex>-1){n[editIndex]=item;alert('News edited ✅')}else{n.unshift(item);alert('Published ✅')}
  saveNews(n);cancelEdit();showList();
