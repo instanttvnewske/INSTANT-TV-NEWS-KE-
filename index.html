@@ -183,7 +183,7 @@ function updateClock(){
  document.getElementById('liveClock').textContent='🇰🇪 LIVE • '+t+' EAT';
 }
 setInterval(updateClock,1000);updateClock();
-fetch('news.json?v='+Date.now()).then(r=>r.json()).then(d=>{let a=Array.isArray(d)?d:(d.news||[]);let h=a.slice(0,5).map(n=>n.title||n.headline||'').filter(Boolean).join(' • ');if(h)document.getElementById('tickerText').textContent='🔴 BREAKING: '+h+' • 📲 Send news tips on WhatsApp 0140 208823 • INSTANT TV NEWS 🌐 KE - The Truth Is Our Priority';}).catch(()=>{});
+setTimeout(()=>{let t=[...document.querySelectorAll('h2,h3')].map(e=>e.innerText.trim()).filter(x=>x.length>20&&!x.includes('Top Story')&&!x.includes('Latest'));t=[...new Set(t)].slice(0,5);if(t.length)document.getElementById('tickerText').textContent='🔴 BREAKING: '+t.join(' • ')+' • 📲 Send news tips on WhatsApp 0140 208823 • INSTANT TV NEWS 🌐 KE - The Truth Is Our Priority';},1500);
 document.querySelectorAll('.news-time').forEach(el=>{
  let d=new Date(el.dataset.time), mins=Math.floor((Date.now()-d)/60000);
  let ago=mins<60?mins+' min ago':mins<1440?Math.floor(mins/60)+' hours ago':Math.floor(mins/1440)+' days ago';
