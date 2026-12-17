@@ -35,7 +35,7 @@ if ('serviceWorker' in navigator) {
 }
 </script><body>
 <header><img src="logo.jpg"><div><h1>INSTANT TV NEWS 🌐 KE</h1><p>The Truth Is Our Priority</p><p id="liveClock" style="color:#fff;font-size:11px;margin-top:2px">🇰🇪 Loading time...</p></div><div class="live">🔴 LIVE</div></header>
-<div class="ticker"><span>🔴 BREAKING: President Ruto in Miami for G20 Summit, Kenya seeks trade & investment deals | ⚽ Kibabii University departs for Uganda, first match tomorrow vs Makerere University | 🏥 Mombasa targets low-cost healthcare with UK specialists | 🎓 KJSEA timeline updates, check Latest News | 💰 HELB/TEFA Semester II upkeep updates | 📲 Install INSTANT TV NEWS KE app and help us reach 100 installs | 💡 Send news tips on WhatsApp 0140 208823 | INSTANT TV NEWS 🌐 KE - The Truth Is Our Priority</span></div>
+<div class="ticker"><span id="tickerText">🔴 BREAKING: Loading latest headlines... | 📲 Send news tips on WhatsApp 0140 208823 | INSTANT TV NEWS 🌐 KE - The Truth Is Our Priority</span></div>
 <nav class="cats">
 <button class="active" onclick="filterNews('all',this)">🏠 Home</button>
 <button onclick="filterNews('latest',this)">🔥 Latest</button>
@@ -183,7 +183,7 @@ function updateClock(){
  document.getElementById('liveClock').textContent='🇰🇪 LIVE • '+t+' EAT';
 }
 setInterval(updateClock,1000);updateClock();
-
+fetch('news.json?v='+Date.now()).then(r=>r.json()).then(d=>{let a=Array.isArray(d)?d:(d.news||[]);let h=a.slice(0,5).map(n=>n.title||n.headline||'').filter(Boolean).join(' • ');if(h)document.getElementById('tickerText').textContent='🔴 BREAKING: '+h+' • 📲 Send news tips on WhatsApp 0140 208823 • INSTANT TV NEWS 🌐 KE - The Truth Is Our Priority';}).catch(()=>{});
 document.querySelectorAll('.news-time').forEach(el=>{
  let d=new Date(el.dataset.time), mins=Math.floor((Date.now()-d)/60000);
  let ago=mins<60?mins+' min ago':mins<1440?Math.floor(mins/60)+' hours ago':Math.floor(mins/1440)+' days ago';
