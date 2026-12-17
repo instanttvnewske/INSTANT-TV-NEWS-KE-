@@ -10,7 +10,7 @@ header img{width:45px;height:45px;border-radius:50%;object-fit:cover}header h1{f
 .live{margin-left:auto;background:red;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 .ticker{background:#c00;color:#fff;padding:8px;overflow:hidden;white-space:nowrap;font-weight:bold;font-size:13px}
 .ticker span{display:inline-block;animation:scroll 45s linear infinite}@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;position:sticky;top:69px;z-index:9}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;position:sticky;top:84px;z-index:9}
 .cats button{border:none;background:#e8ecf5;padding:9px 14px;border-radius:20px;font-weight:bold;white-space:nowrap}
 .cats button.active{background:#0a1a3a;color:#ffd700}
 .section{padding:15px}.section h2{font-size:19px;color:#0a1a3a;border-left:5px solid #ffd700;padding-left:8px;margin-bottom:12px}
@@ -34,7 +34,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
 </script><body>
-<header><img src="logo.jpg"><div><h1>INSTANT TV NEWS 🌐 KE</h1><p>The Truth Is Our Priority</p></div><div class="live">🔴 LIVE</div></header>
+<header><img src="logo.jpg"><div><h1>INSTANT TV NEWS 🌐 KE</h1><p>The Truth Is Our Priority</p><p id="liveClock" style="color:#fff;font-size:11px;margin-top:2px">🇰🇪 Loading time...</p></div><div class="live">🔴 LIVE</div></header>
 <div class="ticker"><span>🔴 BREAKING: President Ruto in Miami for G20 Summit, Kenya seeks trade & investment deals | ⚽ Kibabii University departs for Uganda, first match tomorrow vs Makerere University | 🏥 Mombasa targets low-cost healthcare with UK specialists | 🎓 KJSEA timeline updates, check Latest News | 💰 HELB/TEFA Semester II upkeep updates | 📲 Install INSTANT TV NEWS KE app and help us reach 100 installs | 💡 Send news tips on WhatsApp 0140 208823 | INSTANT TV NEWS 🌐 KE - The Truth Is Our Priority</span></div>
 <nav class="cats">
 <button class="active" onclick="filterNews('all',this)">🏠 Home</button>
@@ -51,7 +51,6 @@ if ('serviceWorker' in navigator) {
 <button onclick="filterNews('farming',this)">🌾 Farming</button>
 </nav>
 <section class="section" id="home"><h2>🔥 Top Story</h2>
-<div id="liveClock" style="background:#0a2a12;color:#ffd700;text-align:center;padding:8px;font-weight:bold;font-size:14px;">🇰🇪 Loading time...</div>
 <div class="featured"><img id="topImg" src="mombasa.jpg" onerror="this.src='logo.jpg'"><div><span class="badge" id="topTag">HEALTH</span><h3 id="topTitle">Mombasa Targets Low-Cost Healthcare</h3><p id="topText">Partnership with UK specialists to reduce costly overseas trips.</p><p><b>By Erick Anyim</b></p></div></div></section>
 <section class="section"><h2>📰 Latest News</h2><div class="grid" id="newsGrid"></div></section>
 <section class="section" id="videos"><h2>🎥 INSTANT TV NEWS 🌐 KE Videos</h2>
