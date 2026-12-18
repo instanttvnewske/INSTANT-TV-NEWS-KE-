@@ -1,6 +1,9 @@
 <!DOCTYPE html>
-<html lang="en"><link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a1a3a"><head>
+<html lang="en"><head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a1a3a">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>INSTANT TV NEWS 🌐 KE - The Truth Is Our Priority</title>
 <style>
@@ -190,4 +193,9 @@ document.querySelectorAll('.news-time').forEach(el=>{
  el.textContent=d.toLocaleString('en-KE',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})+' • '+ago;
 });
 </script>
+  <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+  </script>
 </html>
