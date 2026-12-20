@@ -226,12 +226,8 @@ const full=[
 ["SIFUNA","Sifuna Rally In Eldoret. In Ruto backyard, Sunday December 20. Linda Mwananchi Movement. First major rally since USA tour. Supporters gathered in Eldoret for the Linda Mwananchi Movement rally led by Sifuna, his first major rally since returning from the USA tour. INSTANT TV NEWS KE will follow the speeches, turnout and reactions from Eldoret. By Erick Anyim. The Truth Is Our Priority."],
 ["MOMBASA","Mombasa Targets Low-Cost Healthcare. Partnership with UK specialists. Less costly overseas trips. Specialised surgeries through technology. Governor Abdulswamad Nassir, Mombasa County, says the partnership with UK specialists will bring specialised surgeries closer to residents through technology and reduce costly overseas treatment trips. By Erick Anyim. The Truth Is Our Priority. WhatsApp 0798130254."]
 ];
-function storyFor(t){t=(t||"").toUpperCase();for(let i=0;i<full.length;i++){if(t.indexOf(full[i][0])>-1)return full[i][1];}return null;}
-function keyFor(t){t=(t||"").toUpperCase();const keys=["TEFA","NYOTA","SEMESTER II UPKEEP","MAKERERE","MOMBASA"];for(let i=0;i<keys.length;i++){if(t.indexOf(keys[i])>-1)return keys[i];}return t.replace(/[^A-Z0-9]/g,"");}
-if(typeof openStory==="function"&&!openStory._fixed){const old=openStory;openStory=function(p){if(p){const s=storyFor(p.title);if(s)p.story=s;}old(p);};openStory._fixed=true;}
-function clean(){const seen={};document.querySelectorAll(".card").forEach(function(c){const h=c.querySelector("h3");if(!h)return;const k=keyFor(h.textContent);if(seen[k]){c.style.display="none";return;}seen[k]=true;const s=storyFor(h.textContent);const p=c.querySelector("p");if(s&&p)p.textContent=s;});}
-function layout(){var c=document.querySelector(".card");if(!c)return;var p=c.parentElement;p.style.display="flex";p.style.flexWrap="nowrap";p.style.overflowX="auto";p.style.gap="14px";p.style.padding="4px 4px 16px";document.querySelectorAll(".card").forEach(function(x){x.style.flex="0 0 85%";x.style.maxWidth="85%";x.style.width="85%";});}
-layout();clean();let n=0;const iv=setInterval(function(){layout();clean();if(++n>15)clearInterval(iv);},700);
+const st=document.createElement("style");st.textContent="div:has(>.card:nth-child(2)){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;align-items:flex-start!important;gap:14px!important;padding:4px 4px 16px!important}div:has(>.card:nth-child(2))>.card{flex:0 0 82%!important;max-width:82%!important;width:82%!important;height:auto!important;align-self:flex-start!important}.card p{display:-webkit-box!important;-webkit-line-clamp:4!important;-webkit-box-orient:vertical!important;overflow:hidden!important}";document.head.appendChild(st);
+clean();let n=0;const iv=setInterval(function(){clean();if(++n>30)clearInterval(iv);},700);
 })();
 </script>
 </html>
