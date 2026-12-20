@@ -32,7 +32,14 @@ header img{width:45px;height:45px;border-radius:50%;object-fit:cover}header h1{f
 .ticker{overflow:hidden;white-space:nowrap}
 .ticker span{display:inline-block;padding-left:100%;animation:scroll 45s linear infinite}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-</style></head><script>
+header img{width:62px!important;height:62px!important}
+.ticker{margin:8px;border-radius:10px}
+.grid{gap:12px!important}
+.card{border-radius:16px!important;box-shadow:0 3px 12px #0002;overflow:hidden}
+.card img{height:150px!important;object-fit:cover!important}
+.card h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.card p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;color:#444}
+#installBtn{bottom:78px!important;padding:10px 14px!important;font-size:14px!important}</style></head><script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
