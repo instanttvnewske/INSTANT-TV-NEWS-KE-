@@ -216,19 +216,21 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
   </script>
-  <script>
+<script>
 (function(){
-const full={
-"TEFA LOANS":"There is a lot of misinformation about the new TEFA law. Let us set the record straight. 1. Salary deductions are NOT 25 percent. Maximum reduced to 15 percent. 15 percent is a maximum ceiling, NOT fixed. 2. Annual interest is capped at 4 percent per annum maximum. 3. Grace period is TWO YEARS, NOT ONE YEAR. 24 months after completing studies before repayment begins. 4. The 15 percent deduction is NOT automatic for everyone, it is the upper limit. BOTTOM LINE: Maximum salary deduction 15 percent, maximum annual interest 4 percent, grace period 24 months.",
-"NYOTA BUSINESS SUPPORT Phase 2":"NYOTA BUSINESS SUPPORT. Those who are not qualifying for the PHASE 2 50k, the main reasons are: 1. If you had previously received the grant. 2. If you are above 29 years. 3. You are still active in the programme (OJE) (RPL). 4. If you are using a phone number that is not registered under your own ID. Supporting Kenyan Youth, Business, Innovation and Entrepreneurship.",
-"SEMESTER II UPKEEP":"Semester II upkeep funds for continuing students will be disbursed through HELB, irrespective of the newly established TEFA framework. Geoffrey Monari, HELB CEO. KEY UPDATE: Disbursement continues for continuing students via HELB portal. Process unaffected by the new TEFA framework implementation. Students advised to confirm details on the HELB portal. Stay informed. Updates verified with HELB.",
-"Makerere East African":"Makerere East African University Games. The games run from 14 to 20 Dec 2026, bringing together 3000 participants from 38 universities across East Africa. INSTANT TV NEWS KE will follow the action, results and Kenyan university teams. The Truth Is Our Priority, We Give Justice To Your Curiosity."
-};
-function fix(list){if(!Array.isArray(list))return;list.forEach(function(p){if(!p||!p.title)return;Object.keys(full).forEach(function(k){if(p.title.indexOf(k)>-1)p.story=full[k];});});}
-if(typeof data!=="undefined")fix(data);
-if(typeof posts!=="undefined")fix(posts);
-if(typeof news!=="undefined")fix(news);
-if(typeof render==="function")render();
+const full=[
+["TEFA","There is a lot of misinformation about the new TEFA law. Let us set the record straight. 1. Salary deductions are NOT 25 percent. Maximum reduced to 15 percent. 15 percent is a maximum ceiling, NOT fixed. 2. Annual interest is capped at 4 percent per annum maximum. 3. Grace period is TWO YEARS, NOT ONE YEAR. 24 months after completing studies before repayment begins. 4. The 15 percent deduction is NOT automatic for everyone, it is the upper limit. BOTTOM LINE: Maximum salary deduction 15 percent, maximum annual interest 4 percent, grace period 24 months."],
+["NYOTA","NYOTA BUSINESS SUPPORT. Those who are not qualifying for the PHASE 2 50k, the main reasons are: 1. If you had previously received the grant. 2. If you are above 29 years. 3. You are still active in the programme (OJE) (RPL). 4. If you are using a phone number that is not registered under your own ID. Supporting Kenyan Youth, Business, Innovation and Entrepreneurship."],
+["SEMESTER II UPKEEP","Semester II upkeep funds for continuing students will be disbursed through HELB, irrespective of the newly established TEFA framework. Geoffrey Monari, HELB CEO. KEY UPDATE: Disbursement continues for continuing students via HELB portal. Process unaffected by the new TEFA framework implementation. Students advised to confirm details on the HELB portal. Stay informed. Updates verified with HELB."],
+["MAKERERE","Makerere East African University Games. The games run from 14 to 20 Dec 2026, bringing together 3000 participants from 38 universities across East Africa. INSTANT TV NEWS KE will follow the action, results and Kenyan university teams. The Truth Is Our Priority, We Give Justice To Your Curiosity."],
+["SIFUNA","Sifuna Rally In Eldoret. In Ruto backyard, Sunday December 20. Linda Mwananchi Movement. First major rally since USA tour. Supporters gathered in Eldoret for the Linda Mwananchi Movement rally led by Sifuna, his first major rally since returning from the USA tour. INSTANT TV NEWS KE will follow the speeches, turnout and reactions from Eldoret. By Erick Anyim. The Truth Is Our Priority."],
+["MOMBASA","Mombasa Targets Low-Cost Healthcare. Partnership with UK specialists. Less costly overseas trips. Specialised surgeries through technology. Governor Abdulswamad Nassir, Mombasa County, says the partnership with UK specialists will bring specialised surgeries closer to residents through technology and reduce costly overseas treatment trips. By Erick Anyim. The Truth Is Our Priority. WhatsApp 0798130254."]
+];
+function storyFor(t){t=(t||"").toUpperCase();for(let i=0;i<full.length;i++){if(t.indexOf(full[i][0])>-1)return full[i][1];}return null;}
+function keyFor(t){t=(t||"").toUpperCase();const keys=["TEFA","NYOTA","SEMESTER II UPKEEP","MAKERERE","MOMBASA"];for(let i=0;i<keys.length;i++){if(t.indexOf(keys[i])>-1)return keys[i];}return t.replace(/[^A-Z0-9]/g,"");}
+if(typeof openStory==="function"&&!openStory._fixed){const old=openStory;openStory=function(p){if(p){const s=storyFor(p.title);if(s)p.story=s;}old(p);};openStory._fixed=true;}
+function clean(){const seen={};document.querySelectorAll(".card").forEach(function(c){const h=c.querySelector("h3");if(!h)return;const k=keyFor(h.textContent);if(seen[k]){c.style.display="none";return;}seen[k]=true;const s=storyFor(h.textContent);const p=c.querySelector("p");if(s&&p)p.textContent=s;});}
+clean();let n=0;const iv=setInterval(function(){clean();if(++n>15)clearInterval(iv);},700);
 })();
-  </script>
+</script>
 </html>
