@@ -44,8 +44,9 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
 </script><body>
-<header><img src="logo.jpg"><div><h1>INSTANT TV NEWS 🌐 KE</h1><p>The Truth Is Our Priority</p><p id="liveClock" style="color:#fff;font-size:11px;margin-top:2px">🇰🇪 Loading time...</p></div><div class="live">🔴 LIVE</div></header>
-<div class="ticker"><span id="tickerText">🔴 BREAKING: Loading latest headlines... | 📲 Send news tips on WhatsApp 0140 208823 | INSTANT TV NEWS 🌐 KE - The Truth Is Our Priority</span></div>
+<header><img src="logo.jpg"><div><h1>INSTANT TV NEWS 🌐 KE</h1><p>The Truth Is Our Priority</p></div><a href="https://www.youtube.com/@instanttvNewsKE-2" target="_blank" style="background:red;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold">● LIVE</a></header>
+<div id="liveClock" style="background:#fff;color:#333;text-align:center;padding:8px;font-size:14px;font-weight:600;border-bottom:1px solid #ddd"></div>
+<div class="ticker" style="display:flex;align-items:center"><span style="background:#fff;color:red;padding:4px 8px;border-radius:6px;font-weight:bold;margin-right:10px;animation:none;flex:none">LIVE BREAKING</span><span id="tickerText">Loading latest headlines...</span></div>
 <nav class="cats">
 <button class="active" onclick="filterNews('all',this)">🏠 Home</button>
 <button onclick="filterNews('latest',this)">🔥 Latest</button>
