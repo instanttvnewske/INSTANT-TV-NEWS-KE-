@@ -230,7 +230,8 @@ function storyFor(t){t=(t||"").toUpperCase();for(let i=0;i<full.length;i++){if(t
 function keyFor(t){t=(t||"").toUpperCase();const keys=["TEFA","NYOTA","SEMESTER II UPKEEP","MAKERERE","MOMBASA"];for(let i=0;i<keys.length;i++){if(t.indexOf(keys[i])>-1)return keys[i];}return t.replace(/[^A-Z0-9]/g,"");}
 if(typeof openStory==="function"&&!openStory._fixed){const old=openStory;openStory=function(p){if(p){const s=storyFor(p.title);if(s)p.story=s;}old(p);};openStory._fixed=true;}
 function clean(){const seen={};document.querySelectorAll(".card").forEach(function(c){const h=c.querySelector("h3");if(!h)return;const k=keyFor(h.textContent);if(seen[k]){c.style.display="none";return;}seen[k]=true;const s=storyFor(h.textContent);const p=c.querySelector("p");if(s&&p)p.textContent=s;});}
-clean();let n=0;const iv=setInterval(function(){clean();if(++n>15)clearInterval(iv);},700);
+function layout(){var c=document.querySelector(".card");if(!c)return;var p=c.parentElement;p.style.display="flex";p.style.flexWrap="nowrap";p.style.overflowX="auto";p.style.gap="14px";p.style.padding="4px 4px 16px";document.querySelectorAll(".card").forEach(function(x){x.style.flex="0 0 85%";x.style.maxWidth="85%";x.style.width="85%";});}
+layout();clean();let n=0;const iv=setInterval(function(){layout();clean();if(++n>15)clearInterval(iv);},700);
 })();
 </script>
 </html>
